@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<!-- <link rel="stylesheet" href="assets/css/style.css"> -->
+<title>{% block title %} {% endblock %}</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-md bg-black navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#MyNavBar" aria-controls="MyNavBar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="MyNavBar">
+                <ul class="navbar-nav me-auto mb-2 m-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home-page' %} active {% endif %}" href="{% url 'home-page' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">   
+                        <a class="nav-link {% if request.resolver_match.url_name == 'cont-page' %} active {% endif %}" href="{% url 'cont-page' %}">Contact</a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+                    <li class="nav-item">   
+                        <a class="nav-link active" href="#">Hi {{request.user.first_name}}</a>
+                    </li>
+                    <li class="nav-item">   
+                        <a class="nav-link {% if request.resolver_match.url_name == 'logout-page' %} active {% endif %}" href="{% url 'logout-page' %}">Logout</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">   
+                        <a class="nav-link {% if request.resolver_match.url_name == 'login-page' %} active {% endif %}" href="{% url 'login-page' %}">Login</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+    <footer class="bg-dark text-white text-center p-3">
+        <p>Copyright &copy; 2026 | All Rights Reserved</p>
+    </footer>
+<script src="{% static 'js/popper.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!-- Django template tags -->
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="Description" content="Enter your description here" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <!-- importing external css file -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Home</title>
+  </head>
+  <body>
+    <div class="container">
+        <h1>This our Home Page</h1>
+           <img src="{% static 'images/img1.jpg' %}" alt="img-1" class="col-4">
+           <img src="{% static 'images/img3.jpg' %}" alt="img-3" class="col-4"> 
+        <table class="table table-bordered border-dark">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+            </thead>
+            <tobdy>
+            <tr>
+                <td>Sayan</td>
+                <td>sayan@gmail.com</td>
+            </tr>
+            <tr>
+                <td>Mainak</td>
+                <td>mainak@gmail.com</td>
+            </tr>
+            </tobdy>
+        </table>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+{% extends './base.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block content %}
+    <div class="carousel slide" id="MyCarousel" data-bs-ride="carousel">
+        <ul class="carousel-indicators">
+            <li data-bs-target="#MyCarousel" data-bs-slide-to="0" class="active"></li>
+            <li data-bs-target="#MyCarousel" data-bs-slide-to="1"></li>
+            <li data-bs-target="#MyCarousel" data-bs-slide-to="2"></li>
+        </ul>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{% static 'images/slider_1.jpg' %}" class="d-block w-100" alt="Slider-image">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/slider_2.jpg' %}" class="d-block w-100" alt="Slider-image">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/slider_3.jpg' %}" class="d-block w-100" alt="Slider-image">
+            </div>
+        </div>
+        <button class="carousel-control-prev" data-bs-target="#MyCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" data-bs-target="#MyCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="card col-3">
+                    <img src="{% static 'images/tour-img03.jpg' %}" class="card-img-top" alt="Card-image">
+                    <div class="card-header">
+                        <h4 class="card-title">Card Title</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                    </div>
+                    <div class="card-footer">
+                            <a href="#" class="btn btn-primary float-end">Read More</a>
+                    </div>
+            </div>
+            <div class="card col-3">
+                    <img src="{% static 'images/tour-img03.jpg' %}" class="card-img-top" alt="Card-image">
+                    <div class="card-header">
+                        <h4 class="card-title">Card Title</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                    </div>
+                    <div class="card-footer">
+                            <a href="#" class="btn btn-primary float-end">Read More</a>
+                    </div>
+            </div>
+            <div class="card col-3">
+                    <img src="{% static 'images/tour-img03.jpg' %}" class="card-img-top" alt="Card-image">
+                    <div class="card-header">
+                        <h4 class="card-title">Card Title</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                    </div>
+                    <div class="card-footer">
+                            <a href="#" class="btn btn-primary float-end">Read More</a>
+                    </div>
+            </div>
+            <div class="card col-3">
+                    <img src="{% static 'images/tour-img03.jpg' %}" class="card-img-top" alt="Card-image">
+                    <div class="card-header">
+                        <h4 class="card-title">Card Title</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                    </div>
+                    <div class="card-footer">
+                            <a href="#" class="btn btn-primary float-end">Read More</a>
+                    </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

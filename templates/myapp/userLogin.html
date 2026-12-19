@@ -1,0 +1,27 @@
+{% extends './base.html' %}
+{% load static %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+    <div class="container">
+        <h1>User Login</h1>
+        <div class="col-6">
+            <form method="post" >
+                {% csrf_token %} 
+                {% comment %} {{form.as_p}} {% endcomment %}
+                {% for frm in form %}
+                <div class="mb-3">
+                    {{frm.label_tag}} &nbsp;&nbsp;&nbsp; <span class="text-danger">{{frm.errors | striptags}}</span>
+                    {{frm}}
+                </div>
+            {% endfor %}
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            {% if messages %}
+            {% for msg in messages %}
+            {{msg}}
+            {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

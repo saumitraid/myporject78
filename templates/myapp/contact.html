@@ -1,0 +1,31 @@
+{% extends './base.html' %}
+{% load static %}
+{% block title %} Contact {% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="col-6">
+            <h1 class="text-center pt-3 text-primary">Contact Us</h1>
+            <form name="cont-frm" method="post" class="mb-5 mt-5">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control border-primary" id="name" name="name" placeholder="Enter your name">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control border-primary" id="email" name="email" placeholder="Enter your email">
+                </div>
+                <div class="mb-3">
+                    <Label for="message" class="form-label">Message</label>
+                    <textarea class="form-control border-primary" id="message" name="message" rows="7" placeholder="Enter your message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+            {% if messages %}
+            {% for msg in messages %}
+            {{msg}}
+            {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
